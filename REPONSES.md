@@ -31,3 +31,10 @@ La compilation réussit car le code utilise seulement les classes java.sql fourn
 
 **7. Pourquoi ne jamais pousser un vrai mot de passe sur GitHub ?**
 Les personnes qui ont accès au dépôt peuvent le lire (tout le monde si le dépôt est public) et s'en servir pour accéder à la base. Même supprimé ensuite, il reste dans l'historique Git. S'il a été poussé, il faut le changer.
+
+## Partie 3
+**8. Pourquoi commencer par DROP TABLE IF EXISTS ?**
+Pour supprimer l'ancienne table si elle existe, et repartir d'une table vide à chaque lancement. Sans cette ligne, au deuxième lancement, le CREATE TABLE échoue : MySQL répond que la table 'compte' existe déjà. IF EXISTS évite aussi une erreur quand la table n'existe pas encore (premier lancement).
+
+**9. Pourquoi colonnes() utilise executeQuery et pas executeUpdate ?**
+Parce que SHOW COLUMNS renvoie des lignes à lire, donc un ResultSet. executeUpdate sert aux requêtes qui modifient (CREATE, ALTER, DROP, INSERT, UPDATE, DELETE) et renvoie seulement un nombre de lignes touchées, pas des lignes de résultat.
