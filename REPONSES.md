@@ -18,3 +18,16 @@ protobuf-java 4.261.. C'est une dépendance transitive : le pilote MySQL en a be
 **4. Que contient le dossier target ? Pourquoi ne pas le pousser ?**
 Il contient les fichiers générés par Maven, dont les classes compilées (par exemple Main.class dans target/classes).
 On ne le pousse pas sur GitHub car Maven peut le recréer à partir du code source avec mvn compile. Il alourdirait le dépôt inutilement.
+
+## Partie 2
+
+**5. Message de l'exception avec un mauvais mot de passe**
+java.sql.SQLException: Access denied for user 'isep'@'localhost' (using password: YES)
+
+**6. Que se passe-t-il sans la dépendance mysql-connector-j ?**
+java.sql.SQLException: No suitable driver found for jdbc:mysql://localhost:3306/isepcash?allowPublicKeyRetrieval=true&useSSL=false
+
+La compilation réussit car le code utilise seulement les classes java.sql fournies avec Java. L'erreur arrive à l'exécution : DriverManager ne trouve aucun pilote capable de gérer l'adresse jdbc:mysql.
+
+**7. Pourquoi ne jamais pousser un vrai mot de passe sur GitHub ?**
+Les personnes qui ont accès au dépôt peuvent le lire (tout le monde si le dépôt est public) et s'en servir pour accéder à la base. Même supprimé ensuite, il reste dans l'historique Git. S'il a été poussé, il faut le changer.
