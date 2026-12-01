@@ -38,3 +38,12 @@ Pour supprimer l'ancienne table si elle existe, et repartir d'une table vide à 
 
 **9. Pourquoi colonnes() utilise executeQuery et pas executeUpdate ?**
 Parce que SHOW COLUMNS renvoie des lignes à lire, donc un ResultSet. executeUpdate sert aux requêtes qui modifient (CREATE, ALTER, DROP, INSERT, UPDATE, DELETE) et renvoie seulement un nombre de lignes touchées, pas des lignes de résultat.
+
+## Partie 4
+
+**10. Que se passe-t-il pour le doublon ?**
+L'insertion échoue avec une exception SQL (nom exact à compléter après vérification). Message de MySQL : Duplicate entry '771234567' for key 'PRIMARY'. Le numéro est la clé primaire, donc il doit être unique.
+
+**11. Que se passe-t-il avec Ndeye N'Diaye ? Pourquoi ?**
+java.sql.SQLSyntaxErrorException : You have an error in your SQL syntax ... near 'Diaye', 'STD', 0)'.
+L'apostrophe de N'Diaye ferme la valeur texte trop tôt dans la requête construite par concaténation. MySQL lit la suite (Diaye') comme du SQL invalide. Ce problème sera réglé avec les requêtes préparées (PreparedStatement), qui séparent la requête des valeurs.
