@@ -47,3 +47,15 @@ L'insertion échoue avec une exception SQL (nom exact à compléter après véri
 **11. Que se passe-t-il avec Ndeye N'Diaye ? Pourquoi ?**
 java.sql.SQLSyntaxErrorException : You have an error in your SQL syntax ... near 'Diaye', 'STD', 0)'.
 L'apostrophe de N'Diaye ferme la valeur texte trop tôt dans la requête construite par concaténation. MySQL lit la suite (Diaye') comme du SQL invalide. Ce problème sera réglé avec les requêtes préparées (PreparedStatement), qui séparent la requête des valeurs.
+
+## Partie 5
+
+**12. Que se passe-t-il si on appelle rs.getString("numero") sans avoir appelé rs.next() ?**
+java.sql.SQLException: Illegal operation on empty result set.
+Le curseur du ResultSet est placé avant la première ligne : il n'y a pas encore de ligne courante à lire. Il faut appeler rs.next() pour se placer sur la première ligne.
+
+**13. Dans trouver, pourquoi un if (rs.next()) suffit-il, sans while ?**
+Le numéro est la clé primaire, donc la requête renvoie au plus une ligne. Un seul appel à rs.next() suffit : s'il renvoie true, on lit la ligne, sinon le compte n'existe pas et on renvoie null. Un while ferait une boucle qui ne tournerait qu'une fois au maximum.
+
+**14. Pourquoi faire la somme en SQL (SUM) plutôt que de charger tous les comptes en Java et de les additionner ?**
+Le serveur de base de données calcule la somme et renvoie une seule ligne, au lieu d'envoyer tous les comptes sur le réseau vers Java. C'est plus rapide, cela utilise moins de mémoire et de réseau, et c'est plus simple quand il y a beaucoup de comptes.
