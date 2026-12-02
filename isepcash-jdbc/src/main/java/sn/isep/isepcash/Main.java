@@ -3,6 +3,9 @@ package sn.isep.isepcash;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.Map;
+import java.sql.Connection;
+import java.sql.ResultSet;
+import java.sql.Statement;
 
 public class Main {
     public static void main(String[] args) throws IOException, SQLException {
@@ -53,5 +56,34 @@ public class Main {
         for (Compte c : gestion.lister()) {
             System.out.println(c);
         }
+                gestion.ajouterColonne("email VARCHAR(100)");
+        gestion.ajouterColonne("ville VARCHAR(40) NOT NULL DEFAULT 'Dakar'");
+        gestion.modifierColonne("titulaire VARCHAR(120) NOT NULL");
+                gestion.renommerColonne("email", "courriel");
+        for (String colonne : gestion.colonnes()) {
+            System.out.println(colonne);
+        }
+                try (Connection cx = bd.ouvrir();
+             Statement st = cx.createStatement()) {
+            st.executeUpdate("UPDATE compte SET courriel = 'awa.diop@isep.sn', ville = 'Thies' "
+                    + "WHERE numero = '771234567'");
+            try (ResultSet rs = st.executeQuery(
+                    "SELECT numero, titulaire, ville, courriel FROM compte ORDER BY numero")) {
+                while (rs.next()) {
+                    System.out.println(rs.getString("numero") + " " + rs.getString("titulaire")
+                            + " " + rs.getString("ville") + " " + rs.getString("courriel"));
+                }
+            }
+        }
+
+        gestion.supprimerColonne("courriel");
+        System.out.println("Apres DROP COLUMN :");
+        for (String colonne : gestion.colonnes()) {
+            System.out.println(colonne);
+        }
+        for (Compte c : gestion.lister()) {
+            System.out.println(c);
+        }
+                
 }
 }

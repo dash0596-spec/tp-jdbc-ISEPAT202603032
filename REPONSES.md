@@ -77,3 +77,15 @@ Le UPDATE aurait modifié toutes les lignes de la table : les 5 comptes auraient
 
 **18. Avant de lancer un DELETE avec un WHERE compliqué, quelle requête prudente exécutez-vous d'abord dans le client mysql ?**
 Un SELECT avec exactement le même WHERE (par exemple SELECT * FROM compte WHERE solde = 0, ou SELECT COUNT(*) ...) pour voir quelles lignes seraient supprimées et combien. On lance le DELETE seulement si le résultat correspond à ce qu'on attend.
+
+## Partie 8
+
+**19. Les comptes existaient avant l'ajout de ville. Pourquoi ont-ils tous la valeur Dakar ? Et pourquoi courriel vaut-il null ?**
+La colonne ville a été créée avec NOT NULL DEFAULT 'Dakar' : quand on ajoute une colonne, MySQL remplit les lignes existantes avec la valeur par défaut, ici Dakar. La colonne courriel (email) a été créée sans NOT NULL ni DEFAULT : sa valeur par défaut est NULL, c'est-à-dire "pas de valeur", donc les comptes existants ont null.
+
+**20. Que répond MySQL à MODIFY COLUMN titulaire VARCHAR(5) NOT NULL ? Pourquoi est-ce une protection utile ?**
+(à compléter avec le message de l'exception observée)
+MySQL refuse de réduire la colonne car certains titulaires (par exemple Ibrahima Ndiaye) sont plus longs que 5 caractères. C'est une protection utile : elle évite de tronquer ou de perdre des données déjà enregistrées.
+
+**21. Après la suppression de courriel, lister() fonctionne toujours. Pourquoi ? Quelle partie du code casserait si on supprimait la colonne solde ?**
+lister() utilise selectionner(), qui lit les colonnes par leur nom (numero, titulaire, type, solde). Le code Java ne lit jamais courriel, donc sa suppression ne change rien. Si on supprimait solde, rs.getLong("solde") dans selectionner() et trouver() échouerait (colonne introuvable), et aussi deposer, bonusParType, supprimerSoldesNuls, soldeAuMoins, statistiquesParType et ajouter, qui utilisent solde dans leurs requêtes.

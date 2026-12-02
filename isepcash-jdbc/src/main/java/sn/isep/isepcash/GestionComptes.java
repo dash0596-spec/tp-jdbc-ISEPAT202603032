@@ -127,4 +127,27 @@ public class GestionComptes {
     public int supprimerSoldesNuls() throws SQLException {
         return executer("DELETE FROM compte WHERE solde = 0");
     }
+        public void ajouterColonne(String definition) throws SQLException {
+        executer("ALTER TABLE compte ADD COLUMN " + definition);
+    }
+
+    public void modifierColonne(String definition) throws SQLException {
+        executer("ALTER TABLE compte MODIFY COLUMN " + definition);
+    }
+
+    
+        public void renommerColonne(String ancien, String nouveau) throws SQLException {
+        String type = null;
+        try (Connection cx = bd.ouvrir();
+             Statement st = cx.createStatement();
+             ResultSet rs = st.executeQuery("SHOW COLUMNS FROM compte LIKE '" + ancien + "'")) {
+            if (rs.next()) {
+                type = rs.getString("Type");
+            }
+        }
+        executer("ALTER TABLE compte CHANGE COLUMN " + ancien + " " + nouveau + " " + type);
+    }
+        public void supprimerColonne(String nom) throws SQLException {
+        executer("ALTER TABLE compte DROP COLUMN " + nom);
+    }
 }
