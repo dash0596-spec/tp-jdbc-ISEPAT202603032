@@ -37,6 +37,13 @@ public class Main {
         for (Map.Entry<String, long[]> e : gestion.statistiquesParType().entrySet()) {
             System.out.println(e.getKey() + " : " + e.getValue()[0]
                     + " compte(s), " + e.getValue()[1] + " FCFA");
+        }
+                System.out.println("Depot sur 761010101 : " + gestion.deposer("761010101", 50000) + " ligne(s)");
+        System.out.println("Depot sur 700000000 : " + gestion.deposer("700000000", 50000) + " ligne(s)");
+        System.out.println("Nouveau titulaire : " + gestion.changerTitulaire("701234500", "Fatou Sarr Diallo") + " ligne(s)");
+        System.out.println("Bonus PRM : " + gestion.bonusParType("PRM", 1000) + " ligne(s)");
+        for (Compte c : gestion.lister()) {
+            System.out.println(c);
         } 
     }
 }

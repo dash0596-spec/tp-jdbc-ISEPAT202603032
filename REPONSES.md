@@ -59,3 +59,11 @@ Le numéro est la clé primaire, donc la requête renvoie au plus une ligne. Un 
 
 **14. Pourquoi faire la somme en SQL (SUM) plutôt que de charger tous les comptes en Java et de les additionner ?**
 Le serveur de base de données calcule la somme et renvoie une seule ligne, au lieu d'envoyer tous les comptes sur le réseau vers Java. C'est plus rapide, cela utilise moins de mémoire et de réseau, et c'est plus simple quand il y a beaucoup de comptes.
+
+## Partie 6
+
+**15. Pourquoi écrire solde = solde + 50000 plutôt que de lire le solde en Java, d'ajouter, puis d'écrire le résultat ?**
+Le calcul est fait directement par le serveur, en une seule requête : il n'y a pas de SELECT puis UPDATE. Si deux dépôts arrivent en même temps, la méthode lire puis écrire peut perdre l'un des dépôts (les deux lisent le même ancien solde). Avec solde = solde + 50000, le serveur applique chaque addition sur la valeur la plus récente.
+
+**16. Qu'aurait fait bonusParType si on avait oublié le WHERE ? Comment l'aurait-on remarqué dans la valeur renvoyée ?**
+Le UPDATE aurait modifié toutes les lignes de la table : les 5 comptes auraient reçu le bonus de 1000, quel que soit leur type. On l'aurait remarqué avec la valeur renvoyée : 5 lignes modifiées au lieu de 2.

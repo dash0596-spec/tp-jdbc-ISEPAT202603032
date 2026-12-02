@@ -106,4 +106,18 @@ public class GestionComptes {
         }
         return stats;
     }
+        public int deposer(String numero, long montant) throws SQLException {
+        return executer("UPDATE compte SET solde = solde + " + montant
+                + " WHERE numero = '" + numero + "'");
+    }
+
+    public int changerTitulaire(String numero, String titulaire) throws SQLException {
+        return executer("UPDATE compte SET titulaire = '" + titulaire
+                + "' WHERE numero = '" + numero + "'");
+    }
+
+    public int bonusParType(String type, long bonus) throws SQLException {
+        return executer("UPDATE compte SET solde = solde + " + bonus
+                + " WHERE type = '" + type + "'");
+    }
 }
