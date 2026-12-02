@@ -67,3 +67,13 @@ Le calcul est fait directement par le serveur, en une seule requête : il n'y a 
 
 **16. Qu'aurait fait bonusParType si on avait oublié le WHERE ? Comment l'aurait-on remarqué dans la valeur renvoyée ?**
 Le UPDATE aurait modifié toutes les lignes de la table : les 5 comptes auraient reçu le bonus de 1000, quel que soit leur type. On l'aurait remarqué avec la valeur renvoyée : 5 lignes modifiées au lieu de 2.
+
+## Partie 7
+
+**17. Quelle différence entre DELETE FROM compte, TRUNCATE TABLE compte et DROP TABLE compte ?**
+- DELETE FROM compte supprime des lignes (toutes si pas de WHERE, ou seulement celles du WHERE). La table et sa structure restent. On peut cibler des lignes précises.
+- TRUNCATE TABLE compte vide toute la table d'un coup, sans WHERE. La structure reste, mais c'est une opération de définition de la table qu'on ne peut généralement pas annuler.
+- DROP TABLE compte supprime la table elle-même : la structure et toutes les données disparaissent.
+
+**18. Avant de lancer un DELETE avec un WHERE compliqué, quelle requête prudente exécutez-vous d'abord dans le client mysql ?**
+Un SELECT avec exactement le même WHERE (par exemple SELECT * FROM compte WHERE solde = 0, ou SELECT COUNT(*) ...) pour voir quelles lignes seraient supprimées et combien. On lance le DELETE seulement si le résultat correspond à ce qu'on attend.

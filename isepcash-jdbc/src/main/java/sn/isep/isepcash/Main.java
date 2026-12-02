@@ -45,5 +45,13 @@ public class Main {
         for (Compte c : gestion.lister()) {
             System.out.println(c);
         } 
-    }
+    
+            System.out.println("Suppression 751112222 : " + gestion.supprimer("751112222") + " ligne(s)");
+        System.out.println("Suppression 751112222 : " + gestion.supprimer("751112222") + " ligne(s)");
+        gestion.deposer("701234500", -15000);
+        System.out.println("Soldes nuls supprimes : " + gestion.supprimerSoldesNuls());
+        for (Compte c : gestion.lister()) {
+            System.out.println(c);
+        }
+}
 }
